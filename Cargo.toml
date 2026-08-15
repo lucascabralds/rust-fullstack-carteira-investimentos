@@ -1,0 +1,51 @@
+[package]
+name = "carteira_investimentos"
+version = "0.1.0"
+edition = "2021"
+description = "Carteira de Investimentos Fullstack em Rust (Axum + SQLx + Askama + JWT)"
+license = "MIT"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+axum-extra = { version = "0.9", features = ["cookie"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["fs", "trace"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid", "migrate"] }
+
+askama = { version = "0.12", features = ["with-axum"] }
+askama_axum = "0.4"
+
+jsonwebtoken = "9"
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["std"] }
+
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "=1.11.0", features = ["v4", "serde"] }
+
+dotenvy = "0.15"
+# Pinado para evitar puxar hashbrown >=0.16, que exige a feature `edition2024`
+# (requer uma toolchain de Rust mais nova que a usada neste ambiente).
+indexmap = "=2.2.6"
+idna = "=0.5.0"
+url = "=2.5.0"
+base64ct = "=1.6.0"
+time = "=0.3.36"
+zeroize = "=1.7.0"
+home = "=0.5.9"
+getrandom = "=0.2.15"
+tempfile = "=3.15.0"
+crc = "=3.2.1"
+unicode-segmentation = "=1.11.0"
+thiserror = "1"
+anyhow = "1"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tower = { version = "0.4", features = ["util"] }
