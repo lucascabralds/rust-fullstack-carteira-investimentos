@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} — Carteira de Investimentos{% endblock %}
+
+{% block nav %}
+<span class="text-slate-400">Olá, {{ user_name }}</span>
+<a href="/" class="text-slate-300 hover:text-emerald-400">Dashboard</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8">
+    <h1 class="text-xl font-semibold mb-6">{{ titulo }}</h1>
+
+    {% if let Some(erro) = erro %}
+    <div class="mb-4 rounded-lg bg-red-950 border border-red-800 text-red-300 text-sm px-3 py-2">
+        {{ erro }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{{ action }}" class="space-y-4">
+        <div>
+            <label class="block text-sm text-slate-400 mb-1">Nome do ativo</label>
+            <input type="text" name="nome" required
+                   value="{% if let Some(a) = ativo %}{{ a.nome }}{% endif %}"
+                   placeholder="Ex.: Tesouro Selic 2029"
+                   class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm text-slate-400 mb-1">Ticker / código</label>
+                <input type="text" name="ticker" required
+                       value="{% if let Some(a) = ativo %}{{ a.ticker }}{% endif %}"
+                       placeholder="Ex.: PETR4"
+                       class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+                <label class="block text-sm text-slate-400 mb-1">Tipo</label>
+                <select name="tipo"
+                        class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                    <option value="Ação" {% if tipo_atual == "Ação" %}selected{% endif %}>Ação</option>
+                    <option value="FII" {% if tipo_atual == "FII" %}selected{% endif %}>FII</option>
+                    <option value="Renda Fixa" {% if tipo_atual == "Renda Fixa" %}selected{% endif %}>Renda Fixa</option>
+                    <option value="Cripto" {% if tipo_atual == "Cripto" %}selected{% endif %}>Cripto</option>
+                    <option value="Tesouro Direto" {% if tipo_atual == "Tesouro Direto" %}selected{% endif %}>Tesouro Direto</option>
+                    <option value="Outro" {% if tipo_atual == "Outro" %}selected{% endif %}>Outro</option>
+                </select>
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-1">Quantidade</label>
+            <input type="text" inputmode="decimal" name="quantidade" required
+                   value="{% if let Some(a) = ativo %}{{ a.quantidade }}{% endif %}"
+                   placeholder="Ex.: 100"
+                   class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm text-slate-400 mb-1">Preço médio de compra (R$)</label>
+                <input type="text" inputmode="decimal" name="preco_medio" required
+                       value="{% if let Some(a) = ativo %}{{ a.preco_medio }}{% endif %}"
+                       placeholder="Ex.: 32.50"
+                       class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+                <label class="block text-sm text-slate-400 mb-1">Preço atual de mercado (R$)</label>
+                <input type="text" inputmode="decimal" name="preco_atual" required
+                       value="{% if let Some(a) = ativo %}{{ a.preco_atual }}{% endif %}"
+                       placeholder="Ex.: 35.10"
+                       class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+            <button type="submit"
+                    class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-medium rounded-lg px-5 py-2 text-sm transition">
+                Salvar
+            </button>
+            <a href="/" class="text-slate-400 hover:text-slate-200 text-sm">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

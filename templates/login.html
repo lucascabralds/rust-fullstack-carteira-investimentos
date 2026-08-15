@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar — Carteira de Investimentos{% endblock %}
+
+{% block nav %}
+<a href="/register" class="text-slate-300 hover:text-emerald-400">Criar conta</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-sm mx-auto mt-10 bg-slate-900 border border-slate-800 rounded-2xl p-8">
+    <h1 class="text-xl font-semibold mb-6">Entrar na sua conta</h1>
+
+    {% if let Some(erro) = erro %}
+    <div class="mb-4 rounded-lg bg-red-950 border border-red-800 text-red-300 text-sm px-3 py-2">
+        {{ erro }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/login" class="space-y-4">
+        <div>
+            <label class="block text-sm text-slate-400 mb-1">E-mail</label>
+            <input type="email" name="email" required
+                   class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+            <label class="block text-sm text-slate-400 mb-1">Senha</label>
+            <input type="password" name="password" required
+                   class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button type="submit"
+                class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-medium rounded-lg py-2 text-sm transition">
+            Entrar
+        </button>
+    </form>
+
+    <p class="text-xs text-slate-500 mt-6 text-center">
+        Ainda não tem conta? <a href="/register" class="text-emerald-400 hover:underline">Cadastre-se</a>
+    </p>
+</div>
+{% endblock %}
